@@ -1,0 +1,43 @@
+echo "# sorting" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/Andrewjacobson05/sorting.git
+git push -u origin main
+
+// Array of random grocery store items
+const groceryItems = [
+  "Apples", "Bread", "Milk", "Cereal", "Eggs", 
+  "Yogurt", "Chicken", "Pasta", "Rice", "Tomatoes",
+  "Lettuce", "Onions", "Carrots", "Cheese", "Butter",
+  "Coffee", "Tea", "Sugar", "Salt", "Pepper",
+  "Ice Cream", "Cookies", "Chocolate", "Orange Juice", "Soda"
+];
+
+// Function to sort items alphabetically
+function sortGroceryItems(items) {
+  // Create a copy of the array to avoid modifying the original
+  const sortedItems = [...items];
+ 
+  sortedItems.sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
+  
+  return sortedItems;
+}
+
+const sortedGroceryItems = sortGroceryItems(groceryItems);
+
+console.log("Original Grocery Items:");
+console.log(groceryItems);
+console.log("\nSorted Grocery Items (Alphabetically):");
+console.log(sortedGroceryItems);
+
+function displayItemList(items, listName) {
+  console.log(`\n${listName}:`);
+  items.forEach((item, index) => {
+    console.log(`${index + 1}. ${item}`);
+  });
+}
+
+displayItemList(groceryItems, "Original Grocery Items List");
+displayItemList(sortedGroceryItems, "Alphabetically Sorted Grocery Items List");
